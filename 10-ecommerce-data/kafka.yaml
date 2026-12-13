@@ -44,7 +44,7 @@ spec:
         fsGroup: 1000 # appuser
       containers:
         - name: kafka
-          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/kafka:latest
+          image: apache/kafka:3.7.0
           ports:
             - name: plaintext
               containerPort: 9092
