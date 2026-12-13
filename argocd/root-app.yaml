@@ -11,7 +11,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<your-github-user>/k8s-file.git # FIXED: Point to YOUR repo
+    repoURL: https://github.com/eben110/k8s-file.git
     targetRevision: main
     path: argocd/apps
   destination:
