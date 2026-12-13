@@ -1,0 +1,116 @@
+# AI assistant - agent (Python): answers shoppers' questions using an LLM and
+# the shop's tools (product catalog, cart...).
+# By default it REPLAYS recorded LLM answers (USE_VCR=True), so no AI API key
+# is needed. For the real LLM (Claude): set USE_VCR=False and LLM_MODEL, and
+# put your Claude API key in key LLM_API_KEY of Secret ai-secrets
+# (namespace ai-assistant).
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent
+  namespace: ai-assistant
+  labels:
+    app: agent
+spec:
+  selector:
+    app: agent
+  ports:
+    - name: http
+      port: 8010
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+  namespace: ai-assistant
+  labels:
+    app: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+    spec:
+      enableServiceLinks: false
+      initContainers:
+        # Recorded answers come from a read-only ConfigMap; copy them to a
+        # writable folder because the agent may add new recordings
+        - name: copy-recordings
+          image: busybox:1.37
+          command: ["sh", "-c", "cp /recordings/*.yaml /cassettes/"]
+          volumeMounts:
+            - name: recordings
+              mountPath: /recordings
+              readOnly: true
+            - name: cassettes
+              mountPath: /cassettes
+      containers:
+        - name: agent
+          # FIXED: Account ID placeholder and ecommerce spelling
+          image: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/agent:16
+          ports:
+            - name: http
+              containerPort: 8010
+          envFrom:
+            - configMapRef:
+                name: ai-env
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: agent
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "service.namespace=opentelemetry-demo,service.version=3.0.0,service.criticality=low"
+            - name: OTEL_EXPORTER_OTLP_INSECURE
+              value: "true"
+            - name: OTEL_PYTHON_SDK_INTERNAL_METRICS_ENABLED
+              value: "true"
+            # FIXED: Set to True for Replay Mode (no API key needed)
+            - name: USE_VCR
+              value: "True"
+            - name: VCR_MATCH_THRESHOLD
+              value: "0.85"
+            # FIXED: Changed to a real Anthropic model (though it's ignored in Replay Mode)
+            - name: LLM_MODEL
+              value: claude-3-5-sonnet-20241022
+            - name: ANTHROPIC_BASE_URL
+              value: https://api.anthropic.com
+            - name: LLM_TLS_VERIFY
+              value: "True"
+            - name: MCP_ENABLED
+              value: "False"
+            - name: GRAPH_RECURSION_LIMIT
+              value: "25"
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef: { name: ai-secrets, key: LLM_API_KEY, optional: true }
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: { name: ai-secrets, key: LLM_API_KEY, optional: true }
+            # Only needed when the API key is not scoped to a workspace
+            - name: ANTHROPIC_WORKSPACE_ID
+              valueFrom:
+                secretKeyRef: { name: ai-secrets, key: ANTHROPIC_WORKSPACE_ID, optional: true }
+          resources:
+            requests: { cpu: 50m, memory: 300Mi }
+            limits: { memory: 500Mi }
+          readinessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          volumeMounts:
+            - name: cassettes
+              mountPath: /app/fixtures/vcr_cassettes
+      volumes:
+        - name: recordings
+          configMap:
+            name: agent-vcr-cassettes
+        - name: cassettes
+          emptyDir: {}
