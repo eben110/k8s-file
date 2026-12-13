@@ -1,4 +1,4 @@
-# https://grafana.digitalwitch.online -> Grafana (Grafana's own login)
+# https://grafana.eben110.online -> Grafana (Grafana's own login)
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -15,10 +15,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - grafana.digitalwitch.online
+        - grafana.eben110.online
       secretName: grafana-tls
   rules:
-    - host: grafana.digitalwitch.online
+    - host: grafana.eben110.online
       http:
         paths:
           - path: /

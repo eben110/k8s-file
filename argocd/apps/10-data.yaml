@@ -12,7 +12,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/digitalwitchdemo/k8s-file.git
+    repoURL: https://github.com/eben110demo/k8s-file.git
     targetRevision: main
     path: 10-ecommerce-data
   destination:

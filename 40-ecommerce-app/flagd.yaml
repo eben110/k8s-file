@@ -1,5 +1,5 @@
 # Feature flags: flagd (flag server) + flagd-ui (editor at
-# https://shop.digitalwitch.online/feature). Both share one flag file on an
+# https://shop.eben110.online/feature). Both share one flag file on an
 # EFS volume: flagd-ui writes it, flagd reloads it.
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -164,7 +164,7 @@ spec:
               value: flagd-ui
             # Public hostname; the UI's live websocket checks the browser origin
             - name: PHX_HOST
-              value: shop.digitalwitch.online
+              value: shop.eben110.online
             - name: SECRET_KEY_BASE
               valueFrom:
                 secretKeyRef: { name: app-secrets, key: FLAGD_UI_SECRET_KEY_BASE }
