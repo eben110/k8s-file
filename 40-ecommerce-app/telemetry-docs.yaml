@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: telemetry-docs
-          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/telemetry-docs:latest
+          image: ghcr.io/open-telemetry/demo/telemetry-docs:latest
           ports:
             - name: http
               containerPort: 8000

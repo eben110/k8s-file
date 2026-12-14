@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: shipping
-          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/shipping:latest
+          image: ghcr.io/open-telemetry/demo/shipping:latest
           ports:
             - name: http
               containerPort: 50050

@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: currency
-          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/currency:latest
+          image: ghcr.io/open-telemetry/demo/currency:latest
           ports:
             - name: grpc
               containerPort: 7001
