@@ -147,7 +147,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: flagd-ui
-          image: ghcr.io/open-telemetry/demo/flagd-ui:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-flagd-ui
           ports:
             - name: http
               containerPort: 4000
@@ -186,3 +186,4 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: flagd-data
+

@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: checkout
-          image: ghcr.io/open-telemetry/demo/checkout:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-checkout
           ports:
             - name: grpc
               containerPort: 5050
@@ -73,3 +73,4 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+

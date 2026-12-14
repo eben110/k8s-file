@@ -37,7 +37,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: ad
-          image: ghcr.io/open-telemetry/demo/ad:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-ad
           ports:
             - name: grpc
               containerPort: 9555
@@ -68,3 +68,4 @@ spec:
             tcpSocket: { port: grpc }
             initialDelaySeconds: 60
             periodSeconds: 20
+

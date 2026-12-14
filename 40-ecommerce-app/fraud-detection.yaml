@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: fraud-detection
-          image: ghcr.io/open-telemetry/demo/fraud-detection:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-fraud-detection
           envFrom:
             - configMapRef:
                 name: app-env
@@ -39,3 +39,4 @@ spec:
           resources:
             requests: { cpu: 20m, memory: 180Mi }
             limits: { memory: 300Mi }
+

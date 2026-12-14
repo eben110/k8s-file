@@ -32,3 +32,4 @@ spec:
                 name: frontend-proxy
                 port:
                   name: http
+

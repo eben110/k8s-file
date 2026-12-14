@@ -37,7 +37,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: frontend-proxy
-          image: ghcr.io/open-telemetry/demo/frontend-proxy:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-frontend-proxy
           ports:
             - name: http
               containerPort: 8080
@@ -62,3 +62,4 @@ spec:
             tcpSocket: { port: http }
             initialDelaySeconds: 60
             periodSeconds: 20
+

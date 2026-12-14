@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: cart
-          image: ghcr.io/open-telemetry/demo/cart:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-cart
           ports:
             - name: grpc
               containerPort: 7070
@@ -63,3 +63,4 @@ spec:
             tcpSocket: { port: grpc }
             initialDelaySeconds: 60
             periodSeconds: 20
+

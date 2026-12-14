@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: accounting
-          image: ghcr.io/open-telemetry/demo/accounting:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-accounting
           envFrom:
             - configMapRef:
                 name: app-env
@@ -38,3 +38,4 @@ spec:
           resources:
             requests: { cpu: 20m, memory: 96Mi }
             limits: { memory: 160Mi }
+

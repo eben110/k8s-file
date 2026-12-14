@@ -78,3 +78,4 @@ images:
     newTag: "10"
   - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/telemetry-docs
     newTag: "10"
+

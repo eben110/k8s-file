@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: recommendation
-          image: ghcr.io/open-telemetry/demo/recommendation:latest
+          image: ghcr.io/open-telemetry/demo:3.0.0-recommendation
           ports:
             - name: grpc
               containerPort: 9001
@@ -63,3 +63,4 @@ spec:
             tcpSocket: { port: grpc }
             initialDelaySeconds: 60
             periodSeconds: 20
+
