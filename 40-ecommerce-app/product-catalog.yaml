@@ -47,11 +47,11 @@ spec:
             - name: OTEL_RESOURCE_ATTRIBUTES
               value: "service.namespace=opentelemetry-demo,service.version=3.0.0,service.criticality=high"
             - name: GOMEMLIMIT
-              value: 16MiB
+              value: 256MiB
             - name: OTEL_GO_X_OBSERVABILITY
               value: "true"
-            - name: OTEL_CONFIG_FILE
-              value: /otel-config.yml
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4317
             - name: OTEL_SEMCONV_STABILITY_OPT_IN
               value: database
             - name: OPAMP_SERVER_ENDPOINT
@@ -62,8 +62,8 @@ spec:
               valueFrom:
                 secretKeyRef: { name: app-secrets, key: PRODUCT_CATALOG_DB_CONNECTION_STRING }
           resources:
-            requests: { cpu: 20m, memory: 19Mi }
-            limits: { memory: 32Mi }
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
           readinessProbe:
             grpc: { port: 3550 }
             initialDelaySeconds: 10
@@ -75,16 +75,8 @@ spec:
           securityContext:
             readOnlyRootFilesystem: true
           volumeMounts:
-            - name: otel-config
-              mountPath: /otel-config.yml
-              subPath: otel-config.yml
-              readOnly: true
             - name: tmp
               mountPath: /tmp
       volumes:
-        - name: otel-config
-          configMap:
-            name: product-catalog-otel-config
         - name: tmp
           emptyDir: {}
-
