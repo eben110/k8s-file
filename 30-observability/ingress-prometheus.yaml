@@ -19,11 +19,11 @@ spec:
 
   tls:
     - hosts:
-        - prometheus.eben110.online
+        - prometheus.3-142-75-235.sslip.io
       secretName: prometheus-tls
 
   rules:
-    - host: prometheus.eben110.online
+    - host: prometheus.3-142-75-235.sslip.io
       http:
         paths:
           - path: /

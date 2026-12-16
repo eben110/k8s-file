@@ -16,11 +16,11 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - jaeger.eben110.online
+        - jaeger.3-142-75-235.sslip.io
       secretName: jaeger-tls
 
   rules:
-    - host: jaeger.eben110.online
+    - host: jaeger.3-142-75-235.sslip.io
       http:
         paths:
           - path: /

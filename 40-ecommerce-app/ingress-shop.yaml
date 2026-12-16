@@ -1,4 +1,4 @@
-# https://shop.argocd.ebenland.online -> frontend-proxy (Envoy)
+# https://shop.3-142-75-235.sslip.io -> frontend-proxy (Envoy)
 # Envoy then routes /, /feature (flag UI), /loadgen/ (Locust), /images/,
 # /otlp-http/ (browser telemetry) to the right service.
 apiVersion: networking.k8s.io/v1
@@ -19,10 +19,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - shop.argocd.ebenland.online
+        - shop.3-142-75-235.sslip.io
       secretName: shop-tls
   rules:
-    - host: shop.argocd.ebenland.online
+    - host: shop.3-142-75-235.sslip.io
       http:
         paths:
           - path: /

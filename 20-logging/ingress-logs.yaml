@@ -19,11 +19,11 @@ spec:
 
   tls:
     - hosts:
-        - logs.eben110.online
+        - logs.3-142-75-235.sslip.io
       secretName: logs-tls
 
   rules:
-    - host: logs.eben110.online
+    - host: logs.3-142-75-235.sslip.io
       http:
         paths:
           - path: /
