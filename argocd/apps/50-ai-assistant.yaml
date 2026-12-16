@@ -1,18 +1,16 @@
-# ai-assistant: chatbot, agent, mcp (needs the shop layer for its API)
+# ai-assistant: chatbot, agent, mcp
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: astronomy-ai
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "5" # created after the apps with a lower number are Healthy
-    # Compare using the live server's defaults, so StatefulSet fields Kubernetes
-    # fills in (volumeClaimTemplates apiVersion/kind/status) don't show as OutOfSync
+    argocd.argoproj.io/sync-wave: "5"
     argocd.argoproj.io/compare-options: ServerSideDiff=true
 spec:
   project: default
   source:
-    repoURL: https://github.com/eben110demo/k8s-file.git
+    repoURL: https://github.com/eben110/k8s-file.git
     targetRevision: main
     path: 50-ai-assistant
   destination:
