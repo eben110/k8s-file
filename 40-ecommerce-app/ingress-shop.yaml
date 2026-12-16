@@ -7,13 +7,13 @@ metadata:
   name: shop
   namespace: ecommerce-app
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/cluster-issuer: letsencrypt-prod-mergeable
     # F5 NGINX rejects a second Ingress for the same host, so cert-manager
     # adds the ACME challenge path to this Ingress instead of creating its own
     acme.cert-manager.io/http01-edit-in-place: "true"
     
     # FIXED: Changed to Community NGINX annotations
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/hsts: "true"
 spec:
   ingressClassName: nginx

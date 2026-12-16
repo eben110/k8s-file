@@ -9,7 +9,7 @@ commonAnnotations:
 resources:
   - otel-collector.yaml
   - opamp-server.yaml
-  - jaeger.yaml
+  - jaeger-deployment.yaml
   - prometheus.yaml
   - grafana.yaml
   # Public URLs (https://<name>.eben110.online)

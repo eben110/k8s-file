@@ -26,56 +26,13 @@ resources:
   - frontend-proxy.yaml
   - telemetry-docs.yaml
   - load-generator.yaml
-  # Public URL: https://shop.argocd.ebenland.online  <-- FIXED COMMENT
+  # Public URL: https://shop.argocd.ebenland.online
   - ingress-shop.yaml
 
 configMapGenerator:
   - name: app-env
     envs:
       - config/app.env
-  - name: product-catalog-otel-config
-    files:
-      - config/otel-config.yml
   - name: flagd-default-flags
     files:
       - config/demo.flagd.json
-
-# Image tags - updated automatically by the ecommerce-final-project pipeline
-images:
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/accounting
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/ad
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/cart
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/checkout
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/currency
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/email
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/flagd-ui
-    newTag: "11"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/fraud-detection
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/frontend
-    newTag: "15"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/frontend-proxy
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/image-provider
-    newTag: "15"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/load-generator
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/payment
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/product-catalog
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/quote
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/recommendation
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/shipping
-    newTag: "10"
-  - name: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/telemetry-docs
-    newTag: "10"
-

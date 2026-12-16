@@ -1,43 +1,27 @@
-# https://prometheus.eben110.online -> prometheus (protected by NGINX basic auth, Secret "basic-auth")
-#
-# F5 NGINX mergeable Ingresses:
-#   master = host + TLS certificate (issuer letsencrypt-prod-mergeable)
-#   minion = the "/" path + basic auth
-# cert-manager's ACME challenge Ingress joins as another minion WITHOUT basic
-# auth, so Let's Encrypt can validate the domain.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: prometheus-master
+  name: prometheus
   namespace: observability
   annotations:
-    nginx.org/mergeable-ingress-type: master
-    # No HTTP->HTTPS redirect: otherwise Let's Encrypt's HTTP check is redirected
-    # to HTTPS before the certificate exists, and the first issue never succeeds.
-    nginx.org/ssl-redirect: "false"
-    # HSTS: after the first HTTPS visit, browsers always use HTTPS for this host
-    nginx.org/hsts: "true"
     cert-manager.io/cluster-issuer: letsencrypt-prod-mergeable
+    acme.cert-manager.io/http01-edit-in-place: "true"
+
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/hsts: "true"
+
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Prometheus Authentication Required"
+
 spec:
   ingressClassName: nginx
+
   tls:
     - hosts:
         - prometheus.eben110.online
       secretName: prometheus-tls
-  rules:
-    - host: prometheus.eben110.online
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: prometheus-ui
-  namespace: observability
-  annotations:
-    nginx.org/mergeable-ingress-type: minion
-    nginx.org/basic-auth-secret: basic-auth
-    nginx.org/basic-auth-realm: "Prometheus"
-spec:
-  ingressClassName: nginx
+
   rules:
     - host: prometheus.eben110.online
       http:

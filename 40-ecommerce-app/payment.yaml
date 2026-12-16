@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: payment
-          image: ghcr.io/open-telemetry/demo:3.0.0-payment
+          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/payment:latest
           ports:
             - name: grpc
               containerPort: 50051

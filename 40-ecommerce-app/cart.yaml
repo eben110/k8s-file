@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: cart
-          image: ghcr.io/open-telemetry/demo:3.0.0-cart
+          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/cart:latest
           ports:
             - name: grpc
               containerPort: 7070

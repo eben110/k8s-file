@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: recommendation
-          image: ghcr.io/open-telemetry/demo:3.0.0-recommendation
+          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/recommendation:latest
           ports:
             - name: grpc
               containerPort: 9001

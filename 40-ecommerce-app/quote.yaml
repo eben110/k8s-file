@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: quote
-          image: ghcr.io/open-telemetry/demo:3.0.0-quote
+          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/quote:latest
           ports:
             - name: http
               containerPort: 8090

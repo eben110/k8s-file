@@ -52,7 +52,7 @@ spec:
       containers:
         - name: agent
           # FIXED: Account ID placeholder and ecommerce spelling
-          image: <YOUR_AWS_ACCOUNT_ID>.dkr.ecr.us-east-2.amazonaws.com/ecommerce/agent:16
+          image: 074038220485about:sanitized
           ports:
             - name: http
               containerPort: 8010

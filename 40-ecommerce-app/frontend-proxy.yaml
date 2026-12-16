@@ -37,7 +37,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: frontend-proxy
-          image: ghcr.io/open-telemetry/demo:3.0.0-frontend-proxy
+          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/frontend-proxy:latest
           ports:
             - name: http
               containerPort: 8080
