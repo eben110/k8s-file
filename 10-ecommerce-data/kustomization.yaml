@@ -22,8 +22,3 @@ configMapGenerator:
 
 # Secret "postgres-secrets" is NOT stored in Git - create it with
 # create-secrets.sh before the first sync.
-
-# Image tags - updated automatically by the ecommerce-final-project pipeline
-images:
-  - name: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/kafka
-    newTag: "10"

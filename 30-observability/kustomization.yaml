@@ -27,7 +27,6 @@ configMapGenerator:
       - config.yml=config/jaeger-config.yml
       - ui-config.json=config/jaeger-ui-config.json
 
-  # Copy of src/prometheus/prometheus-config.yaml
   - name: prometheus-config
     files:
       - config/prometheus-config.yaml
@@ -40,15 +39,10 @@ configMapGenerator:
     files:
       - config/grafana/datasources.yaml
 
-  # Copy of src/grafana/provisioning/dashboards/demo.yaml
   - name: grafana-dashboards-provider
     files:
       - demo.yaml=config/grafana/dashboards-provider.yaml
 
-  # Copies of src/grafana/provisioning/dashboards/demo/*.json, split into
-  # three ConfigMaps (each under the 1 MiB limit). Two are larger than the
-  # 256 KB that client-side "kubectl apply" allows, so always use
-  # server-side apply (Argo CD: ServerSideApply=true; kubectl: --server-side)
   - name: grafana-dashboards-1
     files:
       - config/grafana/dashboards/opentelemetry-collector.json
@@ -66,7 +60,6 @@ configMapGenerator:
       - config/grafana/dashboards/postgresql-dashboard.json
       - config/grafana/dashboards/spanmetrics-dashboard.json
 
-  # Copies of src/grafana/provisioning/alerting/*
   - name: grafana-alerting
     files:
       - config/grafana/alerting/cart-service-alerting.yml
@@ -77,8 +70,3 @@ configMapGenerator:
 #   collector-secrets  (POSTGRES_MONITORING_PASSWORD)
 #   grafana-admin      (admin-user, admin-password)
 #   basic-auth         (htpasswd for jaeger. and prometheus.)
-
-# Image tags - updated automatically by the ecommerce-final-project pipeline
-images:
-  - name: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/opamp-server
-    newTag: "10"
