@@ -1,5 +1,3 @@
-# OpAMP server - remote management/status of the collector and the cart and
-# product-catalog SDKs (wss://opamp-server.observability:4320/v1/opamp)
 apiVersion: v1
 kind: Service
 metadata:
@@ -26,7 +24,7 @@ metadata:
   labels:
     app: opamp-server
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: opamp-server
@@ -38,7 +36,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: opamp-server
-          image: 074038220485.dkr.ecr.us-east-2.amazonaws.com/ecommerce/opamp-server:latest
+          image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.159.0
           ports:
             - name: opamp
               containerPort: 4320
@@ -47,11 +45,3 @@ spec:
           resources:
             requests: { cpu: 20m, memory: 32Mi }
             limits: { memory: 64Mi }
-          readinessProbe:
-            httpGet: { path: /, port: ui }
-            initialDelaySeconds: 5
-            periodSeconds: 10
-          livenessProbe:
-            tcpSocket: { port: ui }
-            initialDelaySeconds: 20
-            periodSeconds: 20
