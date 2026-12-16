@@ -5,7 +5,6 @@ metadata:
   namespace: observability
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod-mergeable
-    acme.cert-manager.io/http01-edit-in-place: "true"
 
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/hsts: "true"
