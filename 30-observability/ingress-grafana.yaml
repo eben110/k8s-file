@@ -1,4 +1,4 @@
-# https://grafana.3-22-231-166.sslip.io -> Grafana (Grafana's own login)
+# https://grafana.18-190-43-153.sslip.io -> Grafana (Grafana's own login)
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -14,10 +14,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - grafana.3-22-231-166.sslip.io
+        - grafana.18-190-43-153.sslip.io
       secretName: grafana-tls
   rules:
-    - host: grafana.3-22-231-166.sslip.io
+    - host: grafana.18-190-43-153.sslip.io
       http:
         paths:
           - path: /

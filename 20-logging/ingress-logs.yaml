@@ -18,11 +18,11 @@ spec:
 
   tls:
     - hosts:
-        - logs.3-22-231-166.sslip.io
+        - logs.18-190-43-153.sslip.io
       secretName: logs-tls
 
   rules:
-    - host: logs.3-22-231-166.sslip.io
+    - host: logs.18-190-43-153.sslip.io
       http:
         paths:
           - path: /

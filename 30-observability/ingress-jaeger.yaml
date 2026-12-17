@@ -15,11 +15,11 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - jaeger.3-22-231-166.sslip.io
+        - jaeger.18-190-43-153.sslip.io
       secretName: jaeger-tls
 
   rules:
-    - host: jaeger.3-22-231-166.sslip.io
+    - host: jaeger.18-190-43-153.sslip.io
       http:
         paths:
           - path: /

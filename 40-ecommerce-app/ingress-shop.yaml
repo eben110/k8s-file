@@ -1,4 +1,4 @@
-# https://shop.3-22-231-166.sslip.io -> frontend-proxy (Envoy)
+# https://shop.18-190-43-153.sslip.io -> frontend-proxy (Envoy)
 # Envoy then routes /, /feature (flag UI), /loadgen/ (Locust), /images/,
 # /otlp-http/ (browser telemetry) to the right service.
 apiVersion: networking.k8s.io/v1
@@ -18,10 +18,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - shop.3-22-231-166.sslip.io
+        - shop.18-190-43-153.sslip.io
       secretName: shop-tls
   rules:
-    - host: shop.3-22-231-166.sslip.io
+    - host: shop.18-190-43-153.sslip.io
       http:
         paths:
           - path: /
